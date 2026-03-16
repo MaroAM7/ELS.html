@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ELS</title>
+
+<style>
+
+body{
+background:#36393f;
+font-family:Arial;
+margin:0;
+color:white;
+}
+
+.container{
+width:350px;
+background:#2f3136;
+margin:40px auto;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.header{
+display:flex;
+align-items:center;
+padding:15px;
+background:#202225;
+}
+
+.server-icon{
+width:60px;
+height:60px;
+border-radius:50%;
+margin-left:15px;
+}
+
+.server-name{
+font-size:20px;
+font-weight:bold;
+}
+
+.online{
+font-size:14px;
+color:#b9bbbe;
+margin-top:5px;
+}
+
+.members{
+display:flex;
+flex-wrap:wrap;
+padding:15px;
+}
+
+.member{
+width:50px;
+margin:5px;
+text-align:center;
+}
+
+.member img{
+width:40px;
+height:40px;
+border-radius:50%;
+border:2px solid #43b581;
+}
+
+.member span{
+font-size:10px;
+display:block;
+margin-top:3px;
+color:#b9bbbe;
+}
+
+.join{
+text-align:center;
+padding:15px;
+}
+
+.join a{
+background:#5865F2;
+color:white;
+text-decoration:none;
+padding:10px 20px;
+border-radius:5px;
+font-weight:bold;
+}
+
+.join a:hover{
+background:#4752c4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img class="server-icon" src="20230213_154414.png">
+
+<div>
+<div class="server-name">EL Shelawya</div>
+<div class="online" id="count">...</div>
+</div>
+
+</div>
+
+<div class="members" id="members"></div>
+
+<div class="join">
+<a href="https://discord.gg/sVYubAC2gV" target="_blank">
+Join Server
+</a>
+</div>
+
+</div>
+
+<script>
+
+let serverID = "992173213490610196";
+
+fetch(`https://discord.com/api/guilds/${serverID}/widget.json`)
+.then(res => res.json())
+.then(data => {
+
+document.getElementById("count").innerHTML =
+data.presence_count + " Online";
+
+let container = document.getElementById("members");
+
+data.members.forEach(member => {
+
+let div = document.createElement("div");
+div.className = "member";
+
+div.innerHTML = `
+<img src="${member.avatar_url}">
+<span>${member.username}</span>
+`;
+
+container.appendChild(div);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
